@@ -1,331 +1,544 @@
-const dataPontianak = [
-  {
-    name: "Pontianak Barat",
-    rt: 561,
-    rw: 105,
-    penduduk: 156782,
-    center: [-0.0167, 109.2998],
-    points: [
-      { name: "Kelurahan Pal Lima", lat: -0.0288, lng: 109.2930, rt: 118, rw: 22, penduduk: 34130 },
-      { name: "Kelurahan Sungai Beliung", lat: -0.0091, lng: 109.2883, rt: 102, rw: 19, penduduk: 28620 },
-      { name: "Kelurahan Sungai Jawi Dalam", lat: -0.0191, lng: 109.3046, rt: 125, rw: 24, penduduk: 35240 },
-      { name: "Kelurahan Sungai Jawi Luar", lat: -0.0099, lng: 109.3112, rt: 118, rw: 22, penduduk: 31450 },
-    ]
-  },
-  {
-    name: "Pontianak Kota",
-    rt: 520,
-    rw: 121,
-    penduduk: 145200,
-    center: [-0.0296, 109.3164],
-    points: [
-      { name: "Kelurahan Darat Sekip", lat: -0.0332, lng: 109.3314, rt: 135, rw: 31, penduduk: 37800 },
-      { name: "Kelurahan Mariana", lat: -0.0203, lng: 109.3314, rt: 115, rw: 29, penduduk: 32200 },
-      { name: "Kelurahan Sungai Bangkong", lat: -0.0330, lng: 109.3200, rt: 128, rw: 29, penduduk: 35840 },
-      { name: "Kelurahan Sungai Jawi", lat: -0.0381, lng: 109.3012, rt: 100, rw: 24, penduduk: 28000 },
-      { name: "Kelurahan Tengah", lat: -0.0241, lng: 109.3142, rt: 42, rw: 8, penduduk: 11360 }
-    ]
-  },
-  {
-    name: "Pontianak Selatan",
-    rt: 413,
-    rw: 92,
-    penduduk: 115400,
-    center: [-0.0500, 109.3350],
-    points: [
-      { name: "Kelurahan Akcaya", lat: -0.0468, lng: 109.3287, rt: 108, rw: 24, penduduk: 30200 },
-      { name: "Kelurahan Benua Melayu Laut", lat: -0.0387, lng: 109.3457, rt: 85, rw: 19, penduduk: 23800 },
-      { name: "Kelurahan Benua Melayu Darat", lat: -0.0347, lng: 109.3390, rt: 90, rw: 20, penduduk: 25200 },
-      { name: "Kelurahan Kota Baru", lat: -0.0618, lng: 109.3113, rt: 78, rw: 17, penduduk: 21800 },
-      { name: "Kelurahan Parit Tokaya", lat: -0.0656, lng: 109.3224, rt: 52, rw: 12, penduduk: 14400 }
-    ]
-  },
-  {
-    name: "Pontianak Tenggara",
-    rt: 190,
-    rw: 47,
-    penduduk: 53100,
-    center: [-0.0670, 109.3483],
-    points: [
-      { name: "Kelurahan Bangka Belitung Darat", lat: -0.0805, lng: 109.3509, rt: 48, rw: 12, penduduk: 13400 },
-      { name: "Kelurahan Bangka Belitung Laut", lat: -0.0591, lng: 109.3566, rt: 52, rw: 13, penduduk: 14500 },
-      { name: "Kelurahan Bansir Darat", lat: -0.0758, lng: 109.3357, rt: 45, rw: 11, penduduk: 12600 },
-      { name: "Kelurahan Bansir Laut", lat: -0.0526, lng: 109.3501, rt: 45, rw: 11, penduduk: 12600 }
-    ]
-  },
-  {
-    name: "Pontianak Timur",
-    rt: 421,
-    rw: 86,
-    penduduk: 117600,
-    center: [-0.0420, 109.3650],
-    points: [
-      { name: "Kelurahan Banjar Serasan", lat: -0.0444, lng: 109.3616, rt: 60, rw: 12, penduduk: 16800 },
-      { name: "Kelurahan Dalam Bugis", lat: -0.0273, lng: 109.3503, rt: 58, rw: 12, penduduk: 16200 },
-      { name: "Kelurahan Parit Mayor", lat: -0.0578, lng: 109.3762, rt: 62, rw: 13, penduduk: 17400 },
-      { name: "Kelurahan Saigon", lat: -0.0408, lng: 109.3722, rt: 64, rw: 13, penduduk: 17900 },
-      { name: "Kelurahan Tambelan Sampit", lat: -0.0336, lng: 109.3531, rt: 55, rw: 11, penduduk: 15400 },
-      { name: "Kelurahan Tanjung Hulu", lat: -0.0285, lng: 109.3701, rt: 61, rw: 12, penduduk: 17100 },
-      { name: "Kelurahan Tanjung Hilir", lat: -0.0242, lng: 109.3571, rt: 61, rw: 13, penduduk: 16800 }
-    ]
-  },
-  {
-    name: "Pontianak Utara",
-    rt: 573,
-    rw: 135,
-    penduduk: 147064,
-    center: [0.0050, 109.3350],
-    points: [
-      { name: "Kelurahan Batulayang", lat: 0.0173, lng: 109.3102, rt: 143, rw: 34, penduduk: 36765 },
-      { name: "Kelurahan Siantan Hilir", lat: 0.0075, lng: 109.3373, rt: 144, rw: 34, penduduk: 37015 },
-      { name: "Kelurahan Siantan Hulu", lat: 0.0008, lng: 109.3639, rt: 142, rw: 33, penduduk: 36515 },
-      { name: "Kelurahan Siantan Tengah", lat: -0.0059, lng: 109.3485, rt: 144, rw: 34, penduduk: 36769 }
-    ]
+(function () {
+  'use strict';
+
+  const data = window.PONIVA_DATA;
+  if (!data) return;
+
+  const districts = data.districts;
+  const totals = data.totals;
+
+  const summaryHeading = document.getElementById('sidebar-summary-heading');
+  const totalPendudukEl = document.getElementById('total-penduduk');
+  const totalRwEl = document.getElementById('total-rw');
+  const totalRtEl = document.getElementById('total-rt');
+  const countPillEl = document.getElementById('total-markers');
+  const mapStatusEl = document.getElementById('map-status');
+  const rankListEl = document.getElementById('rank-list');
+  const mobileSelectEl = document.getElementById('mobile-district-select');
+  const showAllBtn = document.getElementById('show-all-btn');
+  const resetBtn = document.getElementById('reset-map-btn');
+  const mapEl = document.getElementById('map');
+
+  document.getElementById('map-data-note').textContent =
+    data.meta.source + '. ' + data.meta.note;
+
+  function updateSummary(district) {
+    if (district) {
+      summaryHeading.textContent = 'Ringkasan: ' + district.name;
+      totalPendudukEl.textContent = data.formatNumber(district.penduduk);
+      totalRwEl.textContent = data.formatNumber(district.rw);
+      totalRtEl.textContent = data.formatNumber(district.rt);
+    } else {
+      summaryHeading.textContent = 'Ringkasan: Kota Pontianak';
+      totalPendudukEl.textContent = data.formatNumber(totals.penduduk);
+      totalRwEl.textContent = data.formatNumber(totals.rw);
+      totalRtEl.textContent = data.formatNumber(totals.rt);
+    }
   }
-];
 
-const totals = dataPontianak.reduce((acc, d) => ({
-  penduduk: acc.penduduk + d.penduduk,
-  rw: acc.rw + d.rw,
-  rt: acc.rt + d.rt,
-  points: acc.points + d.points.length
-}), { penduduk: 0, rw: 0, rt: 0, points: 0 });
+  function setStatus(message, isError, withRetry) {
+    mapStatusEl.classList.toggle('is-error', Boolean(isError));
+    mapStatusEl.textContent = message;
+    if (withRetry) {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'btn btn-secondary btn-sm';
+      retry.style.marginLeft = '0.75rem';
+      retry.textContent = 'Coba Ulang';
+      retry.addEventListener('click', loadBoundaryGeoJson);
+      mapStatusEl.appendChild(retry);
+    }
+  }
 
-document.getElementById('total-penduduk').textContent = totals.penduduk.toLocaleString('id-ID');
-document.getElementById('total-rw').textContent = totals.rw.toLocaleString('id-ID');
-document.getElementById('total-rt').textContent = totals.rt.toLocaleString('id-ID');
-document.getElementById('total-markers').textContent = totals.points;
+  updateSummary(null);
+  countPillEl.textContent =
+    data.formatNumber(totals.kecamatan) +
+    ' Kecamatan · ' +
+    data.formatNumber(totals.kelurahan) +
+    ' Kelurahan';
 
-const rankList = document.getElementById("rank-list");
-dataPontianak.forEach((d, i) => {
-  rankList.innerHTML += `
-    <div class="flex justify-between items-center border-b border-slate-700 pb-2 hover:bg-slate-800/50 px-2 py-2 rounded cursor-pointer transition-all" onclick="focusOnDistrict('${d.name}')">
-      <span class="flex-1 px-2 text-sm">${d.name}</span>
-      <span class="font-bold text-emerald-400 text-xs">${d.rt} RT</span>
-    </div>`;
-});
+  let activeDistrictName = null;
+  const districtButtons = new Map();
 
-function createCustomMarker(point, districtName, districtData) {
-  const isLarge = point.rt > 100;
-  const icon = L.divIcon({
-    className: 'custom-div-icon',
-    html: `<div class="custom-marker ${isLarge ? 'custom-marker-large' : ''} pulse-animation">
-         <svg class="w-4 h-4" fill="white" viewBox="0 0 20 20">
-           <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-         </svg>
-       </div>`,
-    iconSize: [isLarge ? 44 : 36, isLarge ? 44 : 36],
-    iconAnchor: [isLarge ? 22 : 18, isLarge ? 44 : 36]
+  districts.forEach(function (d) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'district-btn';
+    btn.setAttribute('aria-pressed', 'false');
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'district-btn-name';
+    nameSpan.textContent = d.name;
+
+    const metaSpan = document.createElement('span');
+    metaSpan.className = 'district-btn-meta';
+    metaSpan.textContent = data.formatNumber(d.rt) + ' RT';
+
+    btn.appendChild(nameSpan);
+    btn.appendChild(metaSpan);
+    btn.addEventListener('click', function () {
+      focusOnDistrict(d.name, { scrollToMap: true, updateUrl: true });
+    });
+
+    districtButtons.set(d.name, btn);
+    rankListEl.appendChild(btn);
+
+    if (mobileSelectEl) {
+      const opt = document.createElement('option');
+      opt.value = d.name;
+      opt.textContent = d.name + ' (' + data.formatNumber(d.rt) + ' RT)';
+      mobileSelectEl.appendChild(opt);
+    }
   });
 
-  const marker = L.marker([point.lat, point.lng], { icon });
-
-  marker.bindPopup(`
-    <div class="info-card" style="min-width: 220px;">
-      <h4>${point.name}</h4>
-      <p>Kecamatan: <b>${districtName}</b></p>
-      <p>Total RT: <b>${point.rt}</b></p>
-      <p>Total RW: <b>${point.rw}</b></p>
-      <p>Penduduk: <b>${point.penduduk.toLocaleString('id-ID')}</b></p>
-    </div>
-  `, { maxWidth: 300 });
-
-  return marker;
-}
-
-const map = L.map("map").setView([-0.02, 109.34], 12);
-
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap contributors",
-  maxZoom: 19
-}).addTo(map);
-
-function getColor(rt) {
-  return rt > 570 ? "#064e3b" :
-    rt > 550 ? "#065f46" :
-      rt >= 500 ? "#059669" :
-        rt >= 400 ? "#10b981" :
-          "#34d399";
-}
-
-let markerClusters = {};
-let currentGeoJsonLayer = null;
-
-fetch("https://raw.githubusercontent.com/anshori/geojson-indonesia/master/kecamatan/6171.json")
-  .then(r => r.json())
-  .then(geo => {
-    currentGeoJsonLayer = L.geoJson(geo, {
-      style: f => {
-        const d = dataPontianak.find(
-          x => x.name.toUpperCase() === f.properties.name.toUpperCase()
-        );
-        return {
-          fillColor: d ? getColor(d.rt) : "#e5e7eb",
-          weight: 2,
-          color: "#1e293b",
-          fillOpacity: 0.7
-        };
-      },
-      onEachFeature: (f, l) => {
-        const d = dataPontianak.find(
-          x => x.name.toUpperCase() === f.properties.name.toUpperCase()
-        );
-
-        if (!d) return;
-
-        l.bindPopup(`
-          <div class="info-card">
-            <h4>${f.properties.name}</h4>
-            <p>Penduduk: <b>${d.penduduk.toLocaleString("id-ID")}</b></p>
-            <p>Jumlah RW: <b>${d.rw}</b></p>
-            <p>Jumlah RT: <b>${d.rt}</b></p>
-            <p style="margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.3); font-size: 12px; color: rgba(255,255,255,.8);">
-              Klik wilayah untuk melihat titik lokasi
-            </p>
-          </div>
-        `);
-
-        l.on({
-          mouseover: e => {
-            e.target.setStyle({
-              weight: 4,
-              color: "#ffffff",
-              fillOpacity: 0.9
-            });
-          },
-          mouseout: e => {
-            currentGeoJsonLayer.resetStyle(e.target);
-          },
-          click: e => {
-            showDistrictMarkers(d, f.properties.name);
-            map.fitBounds(e.target.getBounds(), { padding: [50, 50] });
-          }
-        });
+  if (mobileSelectEl) {
+    mobileSelectEl.addEventListener('change', function () {
+      if (mobileSelectEl.value) {
+        focusOnDistrict(mobileSelectEl.value, { scrollToMap: false, updateUrl: true });
+      } else {
+        resetMap();
       }
-    }).addTo(map);
+    });
+  }
 
-    map.fitBounds(currentGeoJsonLayer.getBounds(), { padding: [20, 20] });
-  });
+  function setActiveButton(districtName) {
+    activeDistrictName = districtName;
+    districtButtons.forEach(function (btn, name) {
+      btn.setAttribute('aria-pressed', name === districtName ? 'true' : 'false');
+    });
+    if (mobileSelectEl) {
+      mobileSelectEl.value = districtName || '';
+    }
+  }
 
-function showDistrictMarkers(districtData, districtName) {
-  Object.values(markerClusters).forEach(cluster => map.removeLayer(cluster));
-  markerClusters = {};
+  const map = L.map('map').setView([-0.02, 109.34], 12);
 
-  const cluster = L.markerClusterGroup({
-    spiderfyOnMaxZoom: true,
-    showCoverageOnHover: true,
-    zoomToBoundsOnClick: true,
-    maxClusterRadius: 60
-  });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+  }).addTo(map);
 
-  districtData.points.forEach(point => {
-    const marker = createCustomMarker(point, districtName, districtData);
-    cluster.addLayer(marker);
-  });
+  function getColor(rt) {
+    if (rt >= 550) return '#065f46';
+    if (rt >= 500) return '#059669';
+    if (rt >= 400) return '#10b981';
+    return '#34d399';
+  }
 
-  markerClusters[districtName] = cluster;
-  map.addLayer(cluster);
+  function buildInfoCard(title, rows, hintText) {
+    const wrap = document.createElement('div');
+    wrap.className = 'info-card';
 
-  const notification = L.control({ position: 'topright' });
-  notification.onAdd = function () {
-    const div = L.DomUtil.create('div', 'glass');
-    div.style.padding = '12px 20px';
-    div.style.borderRadius = '8px';
-    div.innerHTML = `
-      <div style="color: #10b981; font-weight: 700; font-size: 14px;">
-         ${districtData.points.length} titik lokasi ditampilkan
-      </div>
-      <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">
-        ${districtName}
-      </div>
-    `;
-    setTimeout(() => map.removeControl(notification), 3000);
-    return div;
-  };
-  notification.addTo(map);
-}
+    const h4 = document.createElement('h4');
+    h4.textContent = title;
+    wrap.appendChild(h4);
 
-function focusOnDistrict(districtName) {
-  const district = dataPontianak.find(d => d.name === districtName);
-  if (!district) return;
+    rows.forEach(function (row) {
+      const p = document.createElement('p');
+      const label = document.createElement('span');
+      label.textContent = row[0];
+      const val = document.createElement('b');
+      val.textContent = row[1];
+      p.appendChild(label);
+      p.appendChild(val);
+      wrap.appendChild(p);
+    });
 
-  map.setView(district.center, 14);
-  showDistrictMarkers(district, districtName);
-}
+    if (hintText) {
+      const hint = document.createElement('div');
+      hint.className = 'info-card-hint';
+      hint.textContent = hintText;
+      wrap.appendChild(hint);
+    }
 
-if (window.innerWidth < 768) {
-  map.zoomControl.setPosition('bottomleft');
-}
+    return wrap;
+  }
 
-window.focusOnDistrict = function (districtName) {
-  const district = dataPontianak.find(d => d.name === districtName);
-  if (!district) return;
+  function createCustomMarker(point, districtName) {
+    const isLarge = point.rt > 100;
+    const icon = L.divIcon({
+      className: 'custom-div-icon',
+      html:
+        '<div class="custom-marker' +
+        (isLarge ? ' custom-marker-large' : '') +
+        '">' +
+        String(point.rt) +
+        '</div>',
+      iconSize: [isLarge ? 38 : 32, isLarge ? 38 : 32],
+      iconAnchor: [isLarge ? 19 : 16, isLarge ? 19 : 16]
+    });
 
-  map.setView(district.center, 14);
-  showDistrictMarkers(district, districtName);
+    const marker = L.marker([point.lat, point.lng], {
+      icon: icon,
+      title: point.name
+    });
 
-  document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
+    marker.bindPopup(
+      buildInfoCard(point.name, [
+        ['Kecamatan', districtName],
+        ['Penduduk', data.formatNumber(point.penduduk) + ' jiwa'],
+        ['Total RW', data.formatNumber(point.rw)],
+        ['Total RT', data.formatNumber(point.rt)]
+      ]),
+      { maxWidth: 300 }
+    );
 
-if (window.innerWidth < 768) {
-  map.zoomControl.setPosition('bottomleft');
-}
+    return marker;
+  }
 
-async function loadNews() {
+  let activeCluster = null;
+  let geoJsonLayer = null;
+  const districtBoundsMap = new Map();
+
+  function clearMarkers() {
+    if (activeCluster) {
+      map.removeLayer(activeCluster);
+      activeCluster = null;
+    }
+  }
+
+  function showDistrictMarkers(district) {
+    clearMarkers();
+    const cluster = L.markerClusterGroup({
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: true,
+      zoomToBoundsOnClick: true,
+      maxClusterRadius: 55
+    });
+
+    district.points.forEach(function (point) {
+      cluster.addLayer(createCustomMarker(point, district.name));
+    });
+
+    activeCluster = cluster;
+    map.addLayer(cluster);
+  }
+
+  function showAllMarkers() {
+    clearMarkers();
+    const cluster = L.markerClusterGroup({
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: true,
+      zoomToBoundsOnClick: true,
+      maxClusterRadius: 55
+    });
+
+    districts.forEach(function (d) {
+      d.points.forEach(function (point) {
+        cluster.addLayer(createCustomMarker(point, d.name));
+      });
+    });
+
+    activeCluster = cluster;
+    map.addLayer(cluster);
+    setActiveButton(null);
+    updateSummary(null);
+    syncUrlParam(null);
+
+    if (geoJsonLayer) {
+      geoJsonLayer.setStyle(styleFeature);
+      map.fitBounds(geoJsonLayer.getBounds(), { padding: [20, 20] });
+    }
+    setStatus(
+      'Menampilkan seluruh ' + data.formatNumber(totals.kelurahan) + ' kelurahan di Kota Pontianak.',
+      false,
+      false
+    );
+  }
+
+  function syncUrlParam(districtName) {
+    if (!window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+    if (districtName) {
+      url.searchParams.set('kecamatan', districtName);
+    } else {
+      url.searchParams.delete('kecamatan');
+    }
+    window.history.replaceState(null, '', url.toString());
+  }
+
+  function findDistrict(name) {
+    if (!name) return null;
+    const target = name.trim().toLowerCase();
+    return (
+      districts.find(function (d) {
+        return d.name.toLowerCase() === target;
+      }) || null
+    );
+  }
+
+  function styleFeature(feature) {
+    const distName = feature.properties && feature.properties.district;
+    const d = findDistrict(distName);
+    const isSelected = activeDistrictName && d && d.name === activeDistrictName;
+    return {
+      fillColor: d ? getColor(d.rt) : '#475569',
+      weight: isSelected ? 3 : 1.5,
+      color: isSelected ? '#f8fafc' : '#0f172a',
+      fillOpacity: activeDistrictName ? (isSelected ? 0.62 : 0.25) : 0.45
+    };
+  }
+
+  function focusOnDistrict(districtName, opts) {
+    const options = opts || {};
+    const district = findDistrict(districtName);
+    if (!district) return;
+
+    setActiveButton(district.name);
+    updateSummary(district);
+    showDistrictMarkers(district);
+
+    if (geoJsonLayer) {
+      geoJsonLayer.setStyle(styleFeature);
+    }
+
+    const bounds = districtBoundsMap.get(district.name);
+    if (bounds) {
+      map.fitBounds(bounds, { padding: [32, 32] });
+    } else {
+      map.setView(district.center, 14);
+    }
+
+    if (options.updateUrl !== false) {
+      syncUrlParam(district.name);
+    }
+
+    setStatus(
+      district.name +
+        ': ' +
+        district.kelurahanCount +
+        ' kelurahan · ' +
+        data.formatNumber(district.penduduk) +
+        ' jiwa · ' +
+        data.formatNumber(district.rt) +
+        ' RT.',
+      false,
+      false
+    );
+
+    if (options.scrollToMap && window.innerWidth < 1024) {
+      mapEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }
+
+  function resetMap() {
+    clearMarkers();
+    setActiveButton(null);
+    updateSummary(null);
+    syncUrlParam(null);
+    if (geoJsonLayer) {
+      geoJsonLayer.setStyle(styleFeature);
+      map.fitBounds(geoJsonLayer.getBounds(), { padding: [20, 20] });
+    } else {
+      map.setView([-0.02, 109.34], 12);
+    }
+    setStatus(
+      'Batas 6 kecamatan aktif. Pilih kecamatan di peta atau daftar untuk melihat kelurahan.',
+      false,
+      false
+    );
+  }
+
+  showAllBtn.addEventListener('click', showAllMarkers);
+  resetBtn.addEventListener('click', resetMap);
+
+  function loadBoundaryGeoJson() {
+    setStatus('Memuat batas wilayah kecamatan…', false, false);
+    fetch('data/6171.geojson')
+      .then(function (r) {
+        if (!r.ok) {
+          throw new Error('HTTP ' + r.status);
+        }
+        return r.json();
+      })
+      .then(function (geo) {
+        if (geoJsonLayer) {
+          map.removeLayer(geoJsonLayer);
+        }
+        districtBoundsMap.clear();
+
+        geoJsonLayer = L.geoJson(geo, {
+          style: styleFeature,
+          onEachFeature: function (feature, layer) {
+            const props = feature.properties || {};
+            const d = findDistrict(props.district);
+            if (!d) return;
+
+            const existingBounds = districtBoundsMap.get(d.name);
+            const featureBounds = layer.getBounds();
+            if (existingBounds) {
+              existingBounds.extend(featureBounds);
+            } else {
+              districtBoundsMap.set(d.name, L.latLngBounds(featureBounds.getSouthWest(), featureBounds.getNorthEast()));
+            }
+
+            const villageNorm = data.normalizeName(props.village);
+            const kelPoint = d.points.find(function (p) {
+              return data.normalizeName(p.name) === villageNorm;
+            });
+
+            if (kelPoint) {
+              layer.bindPopup(
+                buildInfoCard(
+                  kelPoint.name,
+                  [
+                    ['Kecamatan', d.name],
+                    ['Penduduk', data.formatNumber(kelPoint.penduduk) + ' jiwa'],
+                    ['RW / RT', data.formatNumber(kelPoint.rw) + ' / ' + data.formatNumber(kelPoint.rt)]
+                  ],
+                  'Klik wilayah untuk fokus kecamatan ' + d.name
+                )
+              );
+            } else {
+              layer.bindPopup(
+                buildInfoCard(d.name, [
+                  ['Penduduk', data.formatNumber(d.penduduk) + ' jiwa'],
+                  ['Jumlah RW', data.formatNumber(d.rw)],
+                  ['Jumlah RT', data.formatNumber(d.rt)]
+                ])
+              );
+            }
+
+            layer.on({
+              mouseover: function (e) {
+                e.target.setStyle({
+                  weight: 3,
+                  color: '#ffffff',
+                  fillOpacity: 0.9
+                });
+              },
+              mouseout: function (e) {
+                geoJsonLayer.resetStyle(e.target);
+              },
+              click: function () {
+                focusOnDistrict(d.name, { scrollToMap: false, updateUrl: true });
+              }
+            });
+          }
+        }).addTo(map);
+
+        const initialDistrict = new URLSearchParams(window.location.search).get('kecamatan');
+        if (initialDistrict && findDistrict(initialDistrict)) {
+          focusOnDistrict(initialDistrict, { scrollToMap: false, updateUrl: false });
+        } else {
+          map.fitBounds(geoJsonLayer.getBounds(), { padding: [20, 20] });
+          setStatus(
+            'Batas 6 kecamatan (29 kelurahan) termuat. Pilih wilayah untuk melihat rincian.',
+            false,
+            false
+          );
+        }
+      })
+      .catch(function () {
+        const hint =
+          window.location.protocol === 'file:'
+            ? 'Jalankan lewat web server lokal (bukan file://) agar batas wilayah dapat dimuat.'
+            : 'Gagal memuat file batas wilayah data/6171.geojson.';
+        setStatus(hint, true, true);
+      });
+  }
+
+  loadBoundaryGeoJson();
+
+  // Lazy-load external RSS news safely using DOM APIs (no innerHTML injection)
+  const newsDisclosure = document.getElementById('news-disclosure');
   const newsContainer = document.getElementById('news-container');
+  let newsLoaded = false;
 
-  try {
-    const rssResponse = await fetch('https://api.rss2json.com/v1/api.json?rss_url=https://www.antaranews.com/rss/terkini');
-    const rssData = await rssResponse.json();
+  function isSafeHttpUrl(rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch (_) {
+      return false;
+    }
+  }
 
-    if (rssData.items && rssData.items.length > 0) {
-      newsContainer.innerHTML = rssData.items.slice(0, 2).map(item => {
-        const imgMatch = item.description?.match(/<img[^>]+src="([^">]+)"/);
-        const imgSrc = imgMatch ? imgMatch[1] : null;
+  async function loadNews() {
+    if (newsLoaded) return;
+    newsLoaded = true;
+    newsContainer.textContent = 'Memuat berita terkini…';
 
-        return `
-          <a href="${item.link}" target="_blank" rel="noopener noreferrer" 
-             class="block hover:bg-slate-800/50 p-3 rounded-lg transition-all group">
-            <div class="flex gap-3">
-              ${imgSrc ? `
-                <img src="${imgSrc}" 
-                     alt="${item.title}"
-                     class="w-20 h-20 object-cover rounded-lg flex-shrink-0"
-                     onerror="this.style.display='none'">
-              ` : ''}
-              <div class="flex-1 min-w-0">
-                <h5 class="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors line-clamp-2 mb-1">
-                  ${item.title}
-                </h5>
-                <p class="text-xs text-slate-400">
-                  ${new Date(item.pubDate).toLocaleDateString('id-ID', {
+    try {
+      const rssResponse = await fetch(
+        'https://api.rss2json.com/v1/api.json?rss_url=https://www.antaranews.com/rss/terkini'
+      );
+      if (!rssResponse.ok) throw new Error('HTTP ' + rssResponse.status);
+      const rssData = await rssResponse.json();
+
+      if (!rssData.items || !rssData.items.length) {
+        throw new Error('Kosong');
+      }
+
+      newsContainer.textContent = '';
+      rssData.items.slice(0, 3).forEach(function (item) {
+        if (!isSafeHttpUrl(item.link)) return;
+
+        const a = document.createElement('a');
+        a.className = 'news-item';
+        a.href = item.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const imgMatch =
+          typeof item.description === 'string'
+            ? item.description.match(/<img[^>]+src="([^">]+)"/)
+            : null;
+        if (imgMatch && isSafeHttpUrl(imgMatch[1])) {
+          const img = document.createElement('img');
+          img.className = 'news-thumb';
+          img.src = imgMatch[1];
+          img.alt = '';
+          img.width = 56;
+          img.height = 56;
+          img.addEventListener('error', function () {
+            img.remove();
+          });
+          a.appendChild(img);
+        }
+
+        const body = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.className = 'news-title';
+        h3.textContent = item.title || 'Berita';
+
+        const dateP = document.createElement('p');
+        dateP.className = 'news-date';
+        const dt = new Date(item.pubDate);
+        dateP.textContent = Number.isNaN(dt.getTime())
+          ? ''
+          : dt.toLocaleDateString('id-ID', {
               day: 'numeric',
               month: 'short',
-              year: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            })}
-                </p>
-              </div>
-            </div>
-          </a>
-        `;
-      }).join('');
-    } else {
-      throw new Error('RSS gagal');
+              year: 'numeric'
+            });
+
+        body.appendChild(h3);
+        body.appendChild(dateP);
+        a.appendChild(body);
+        newsContainer.appendChild(a);
+      });
+    } catch (_) {
+      newsLoaded = false;
+      newsContainer.textContent = '';
+      const msg = document.createElement('p');
+      msg.className = 'section-note';
+      msg.textContent = 'Tidak dapat memuat berita saat ini.';
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'btn btn-secondary btn-sm';
+      retryBtn.textContent = 'Coba Lagi';
+      retryBtn.addEventListener('click', loadNews);
+      newsContainer.appendChild(msg);
+      newsContainer.appendChild(retryBtn);
     }
-  } catch (rssError) {
-    newsContainer.innerHTML = `
-      <div class="text-center text-slate-400 text-xs py-4">
-        <p>Tidak dapat memuat berita</p>
-        <p class="text-xs mt-2">Coba muat ulang halaman</p>
-      </div>
-    `;
   }
-}
 
-loadNews();
-
-
-    
-    
+  if (newsDisclosure) {
+    newsDisclosure.addEventListener('toggle', function () {
+      if (newsDisclosure.open) {
+        loadNews();
+      }
+    });
+  }
+})();

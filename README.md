@@ -1,228 +1,139 @@
-# PONIVA - Pontianak Interactive Visualization
+# PONIVA — Pontianak Interactive Visualization
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
+[![Zero Framework](https://img.shields.io/badge/Build-Zero%20Framework-10b981)](#-arsitektur--struktur-proyek)
 
-Platform visualisasi data kependudukan interaktif untuk Kota Pontianak, Kalimantan Barat.
+Portal web statis visualisasi data kependudukan dan batas wilayah Kota Pontianak (6 kecamatan, 29 kelurahan) dalam kerangka **Statistik Sektoral** Dinas Komunikasi dan Informatika Kota Pontianak.
 
-## Deskripsi
+---
 
-PONIVA (Pontianak Interactive Visualization) adalah sistem informasi berbasis web yang menyajikan data kependudukan Kota Pontianak dalam bentuk peta interaktif dan dashboard statistik. Platform ini dikembangkan oleh Dinas Komunikasi dan Informatika Kota Pontianak untuk mendukung transparansi dan keterbukaan informasi publik sesuai prinsip Satu Data Indonesia.
+## Fitur Utama
 
-### Fitur Utama
+| Halaman | Fungsi Utama |
+|---|---|
+| **Beranda (`index.html`)** | Ringkasan wilayah Kota Pontianak (penduduk, kecamatan, kelurahan, RW/RT) dan tautan langsung ke peta per kecamatan (`?kecamatan=`) |
+| **Dashboard (`dashboard.html`)** | Grafik batang jumlah RT berlabel nilai, grafik batang horizontal proporsi penduduk, dan tabel rincian kecamatan dengan baris total |
+| **Peta Interaktif (`peta.html`)** | Peta choropleth batas 29 kelurahan (`data/6171.geojson` lokal), klaster marker RT per kelurahan, sinkronisasi URL `?kecamatan=`, status error/retry, dan panel lipat berita terkini opsional |
+| **Aksesibilitas & Responsif** | Navigasi keyboard penuh (`skip-link`, `:focus-visible`, `<button aria-pressed>`), dukungan `prefers-reduced-motion`, kontrol filter cepat di layar seluler/tablet, dan tanpa build step |
 
-- **Peta Interaktif** - Visualisasi wilayah dengan Leaflet.js yang mendukung zoom, pan, dan klik untuk detail informasi
-- **Dashboard Statistik** - Grafik batang dan pie chart untuk analisis distribusi penduduk dan RT/RW
-- **Responsive Design** - Tampilan optimal di desktop, tablet, dan smartphone
-- **Data Real-time** - Informasi kependudukan yang akurat dan terstruktur per kecamatan dan kelurahan
-- **Marker Clustering** - Pengelompokan otomatis marker untuk performa optimal
-- **Integrasi Berita** - RSS feed berita terkini dari sumber terpercaya
+---
 
-## Teknologi
+## Ringkasan Data Kependudukan
 
-### Frontend
-- HTML5 - Struktur halaman
-- CSS3 dengan Tailwind CSS - Styling dan responsivitas
-- JavaScript ES6+ - Logika aplikasi
+Seluruh angka kecamatan dan total kota pada aplikasi dihitung otomatis dari rincian 29 kelurahan di [js/data.js](js/data.js).
 
-### Library
-- **Leaflet.js v1.9.4** - Peta interaktif
-- **Leaflet.markercluster v1.4.1** - Clustering marker
-- **Chart.js** - Visualisasi grafik
-- **Google Fonts (Inter)** - Typography
+- **Penduduk:** Disdukcapil Kota Pontianak — Semester I Tahun 2026 ([Satu Data Kota Pontianak](https://ckan.pontianak.go.id/))
+- **RW & RT:** Sekretariat Daerah & Kecamatan Kota Pontianak — Tahun 2025
 
-### Sumber Data
-- GeoJSON Indonesia - Batas wilayah kecamatan
-- RSS2JSON API - Agregasi berita
+| Kecamatan | Kelurahan | Penduduk (Jiwa) | RW | RT |
+|---|---:|---:|---:|---:|
+| Pontianak Barat | 4 | 154.284 | 105 | 561 |
+| Pontianak Utara | 4 | 152.593 | 135 | 573 |
+| Pontianak Kota | 5 | 131.364 | 121 | 520 |
+| Pontianak Timur | 7 | 113.082 | 86 | 421 |
+| Pontianak Selatan | 5 | 94.608 | 92 | 413 |
+| Pontianak Tenggara | 4 | 50.729 | 47 | 190 |
+| **Total Kota Pontianak** | **29** | **696.660** | **586** | **2.678** |
 
-## Struktur Proyek
+---
 
-```
+## Arsitektur & Struktur Proyek
+
+Tanpa bundler atau framework JS; cukup CSS terpadu dan modul Vanilla JS standar agar ringan dan langsung siap di-deploy ke hosting statis mana pun.
+
+```text
 poniva/
+├── data/
+│   └── 6171.geojson          # Batas administratif 29 kelurahan Kota Pontianak (lokal)
 ├── img/
-│   ├── logo-diskominfo.png
-│   ├── logo-poniva.png
-│   └── kota-pontianak3.jpg
-├── dashboard.html          # Halaman dashboard statistik
-├── home.html              # Halaman beranda
-├── index.html             # Halaman peta interaktif
-├── script.js              # JavaScript utama
-├── style.css              # Custom styling
+│   ├── kota-pontianak3.jpg   # Foto udara Bundaran Digulis
+│   ├── logo-diskominfo.png   # Lambang Kota Pontianak
+│   ├── logo-poniva.png       # Logo PONIVA resolusi asli
+│   └── logo-poniva-sm.png    # Logo PONIVA terkompresi untuk navbar & favicon
+├── js/
+│   ├── data.js               # Single source of truth 6 kecamatan & 29 kelurahan
+│   ├── shell.js              # Kontrol menu navigasi seluler & aksesibilitas Escape
+│   └── dashboard.js          # Grafik Chart.js & tabel rincian kecamatan
+├── scripts/
+│   └── check.mjs             # Uji konsistensi data, GeoJSON parity, dan higienitas HTML
+├── index.html                # Halaman Beranda
+├── dashboard.html            # Halaman Dashboard Statistik
+├── peta.html                 # Halaman Peta Interaktif
+├── script.js                 # Logika peta Leaflet, klaster marker, dan widget berita
+├── style.css                 # Stylesheet terpadu semua halaman
 └── README.md
 ```
 
-## Instalasi
+---
 
-### Prasyarat
-- Web browser modern (Chrome, Firefox, Safari, Edge)
-- Web server atau local development server
-- Koneksi internet untuk CDN
+## Menjalankan Secara Lokal
 
-### Langkah Instalasi
+> **Catatan:** Jangan membuka `peta.html` langsung lewat `file://` karena browser memblokir `fetch('data/6171.geojson')` lintas protokol. Jalankan melalui server HTTP lokal.
 
-1. Clone repository
+Pilih salah satu perintah di direktori proyek:
+
 ```bash
-git clone https://github.com/username/poniva.git
-cd poniva
-```
-
-2. Pastikan folder `img/` berisi asset yang diperlukan
-
-3. Jalankan dengan web server lokal
-
-**Opsi 1: Python HTTP Server**
-```bash
+# Opsi 1: Python
 python -m http.server 8000
-```
 
-**Opsi 2: Node.js http-server**
-```bash
-npm install -g http-server
-http-server -p 8000
-```
+# Opsi 2: Node.js
+npx --yes serve -l 8000 .
 
-**Opsi 3: PHP Built-in Server**
-```bash
+# Opsi 3: PHP
 php -S localhost:8000
 ```
 
-4. Akses aplikasi di browser
-```
-http://localhost:8000/home.html
-```
+Buka di browser:
 
-## Data Kependudukan
-
-Platform menampilkan data dari 6 kecamatan di Kota Pontianak:
-
-| Kecamatan | Penduduk | RW | RT | Kelurahan |
-|-----------|----------|----|----|-----------|
-| Pontianak Barat | 156,782 | 105 | 561 | 4 |
-| Pontianak Kota | 145,200 | 121 | 520 | 5 |
-| Pontianak Utara | 147,064 | 135 | 573 | 4 |
-| Pontianak Timur | 117,600 | 86 | 421 | 7 |
-| Pontianak Selatan | 115,400 | 92 | 413 | 5 |
-| Pontianak Tenggara | 53,100 | 47 | 190 | 4 |
-| **Total** | **735,146** | **586** | **2,678** | **29** |
-
-## Penggunaan
-
-### Navigasi Halaman
-
-**Beranda (home.html)**
-- Informasi umum dan fitur platform
-- Statistik ringkas kota
-- Navigasi ke dashboard dan peta
-
-**Dashboard (dashboard.html)**
-- Grafik batang distribusi RT per kecamatan
-- Pie chart distribusi penduduk
-- Tabel detail data kecamatan
-
-**Peta Interaktif (index.html)**
-- Klik wilayah kecamatan untuk melihat marker kelurahan
-- Hover pada wilayah untuk highlight
-- Klik marker untuk detail lokasi
-- Sidebar dengan daftar kecamatan dan panduan
-
-### Interaksi Peta
-
-**Kontrol Dasar:**
-- Scroll mouse untuk zoom in/out
-- Klik dan drag untuk pan
-- Tombol +/- untuk kontrol zoom
-
-**Fitur Interaktif:**
-- Klik polygon kecamatan untuk tampilkan marker kelurahan
-- Hover untuk highlight wilayah
-- Popup menampilkan statistik detail
-- Marker otomatis cluster pada zoom tertentu
-
-## Konfigurasi
-
-### Struktur Data
-
-Data kependudukan dikelola dalam `script.js`:
-
-```javascript
-const dataPontianak = [
-  {
-    name: "Nama Kecamatan",
-    rt: 561,
-    rw: 105,
-    penduduk: 156782,
-    center: [-0.0167, 109.2998],
-    points: [
-      {
-        name: "Nama Kelurahan",
-        lat: -0.0288,
-        lng: 109.2930,
-        rt: 118,
-        rw: 22,
-        penduduk: 34130
-      }
-    ]
-  }
-];
+```text
+http://localhost:8000/index.html
 ```
 
-### Konfigurasi Peta
+---
 
-```javascript
-// Inisialisasi peta
-const map = L.map("map").setView([-0.02, 109.34], 12);
+## Verifikasi
 
-// Tile layer
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap contributors",
-  maxZoom: 19
-}).addTo(map);
+Jalankan skrip pengecekan bawaan (membutuhkan Node.js, tanpa dependensi eksternal) untuk memverifikasi penjumlahan 29 kelurahan, kesesuaian `data/6171.geojson`, serta kebersihan tautan dan aset HTML:
+
+```bash
+node scripts/check.mjs
 ```
 
-### Marker Clustering
+---
 
-```javascript
-const cluster = L.markerClusterGroup({
-  spiderfyOnMaxZoom: true,
-  showCoverageOnHover: true,
-  zoomToBoundsOnClick: true,
-  maxClusterRadius: 60
-});
-```
+## Sumber Data & Atribusi
 
-### Warna Tema
+- **Data Penduduk per Kelurahan:** [Dinas Kependudukan dan Pencatatan Sipil Kota Pontianak](https://ckan.pontianak.go.id/) (Semester I Tahun 2026)
+- **Data RW & RT:** Sekretariat Daerah & Kecamatan se-Kota Pontianak (Tahun 2025)
+- **Batas Wilayah (`data/6171.geojson`):** Batas administratif kelurahan Kota Pontianak (HDX / BPS)
+- **Peta Dasar & Library:** OpenStreetMap, Leaflet v1.9.4, Leaflet.markercluster v1.4.1, Chart.js
+- **Berita Opsional:** AntaraNews RSS via `rss2json` (dimuat hanya saat panel berita dibuka)
 
-Edit file `style.css` untuk mengubah tema warna:
-
-```css
-/* Primary Colors */
---primary: #10b981;
---primary-dark: #059669;
-
-/* Background */
---bg-dark: #0f172a;
---bg-slate: #1e293b;
-```
-
-## API dan Sumber Data
-
-### GeoJSON Kecamatan
-```
-https://raw.githubusercontent.com/anshori/geojson-indonesia/master/kecamatan/6171.json
-```
-
-### RSS Feed Berita
-```
-https://api.rss2json.com/v1/api.json?rss_url=https://www.antaranews.com/rss/terkini
-```
+---
 
 ## Deployment
 
-### Production Deployment
+Proyek siap diunggah langsung ke **GitHub Pages**, **Netlify/Vercel** (static root), atau web server standar:
 
-**Apache Configuration:**
+**Nginx:**
+```nginx
+server {
+    listen 80;
+    server_name poniva.example.com;
+    root /var/www/html/poniva;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+```
+
+**Apache:**
 ```apache
 <Directory /var/www/html/poniva>
     Options -Indexes +FollowSymLinks
@@ -231,60 +142,22 @@ https://api.rss2json.com/v1/api.json?rss_url=https://www.antaranews.com/rss/terk
 </Directory>
 ```
 
-**Nginx Configuration:**
-```nginx
-server {
-    listen 80;
-    server_name poniva.example.com;
-    root /var/www/html/poniva;
-    index home.html;
+---
 
-    location / {
-        try_files $uri $uri/ =404;
-    }
-}
-```
-
-## Browser Compatibility
-
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-
-## Kontribusi
-
-Kontribusi sangat diterima. Untuk perubahan besar, silakan buka issue terlebih dahulu untuk diskusi.
-
-### Langkah Kontribusi
-
-1. Fork repository
-2. Buat branch fitur (`git checkout -b feature/FiturBaru`)
-3. Commit perubahan (`git commit -m 'Menambahkan fitur baru'`)
-4. Push ke branch (`git push origin feature/FiturBaru`)
-5. Buat Pull Request
-
-## Lisensi
-
-Copyright (c) 2026 Dinas Komunikasi dan Informatika Kota Pontianak
-
-Dikembangkan oleh: **Kiki Al Qadrie**
-
-## Kontak
+## Kontak & Link Terkait
 
 **Dinas Komunikasi dan Informatika Kota Pontianak**
-
 - Website: https://diskominfo.pontianak.go.id
 - Email: diskominfo@pontianak.go.id
 - Telepon: (0561) 8181771
 - Alamat: Jl. Rahadi Usman No.3, Pontianak, Kalimantan Barat 78111
 
-## Link Terkait
-
+Tautan resmi:
 - [Portal Resmi Pemkot Pontianak](https://pontianak.go.id/)
 - [Satu Data Kota Pontianak](https://satudata.pontianak.go.id/)
+- [CKAN Open Data Pontianak](https://ckan.pontianak.go.id/)
 - [Satu Data Indonesia](https://data.go.id/)
 
 ---
 
-Developed by Kiki Al Qadrie | Dinas Komunikasi dan Informatika Kota Pontianak
+© 2026 Dinas Komunikasi dan Informatika Kota Pontianak · Dikembangkan oleh **Kiki Al Qadrie** ([lucians](https://github.com/luciaans))
