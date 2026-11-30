@@ -5,7 +5,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
 [![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
-[![Zero Framework](https://img.shields.io/badge/Build-Zero%20Framework-10b981)](#-arsitektur--struktur-proyek)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Portal web statis visualisasi data kependudukan dan batas wilayah Kota Pontianak (6 kecamatan, 29 kelurahan) dalam kerangka **Statistik Sektoral** Dinas Komunikasi dan Informatika Kota Pontianak.
 
@@ -63,6 +63,7 @@ poniva/
 ├── index.html                # Halaman Beranda
 ├── dashboard.html            # Halaman Dashboard Statistik
 ├── peta.html                 # Halaman Peta Interaktif
+├── LICENSE                   # Lisensi MIT
 ├── script.js                 # Logika peta Leaflet, klaster marker, dan widget berita
 ├── style.css                 # Stylesheet terpadu semua halaman
 └── README.md
@@ -157,6 +158,10 @@ Tautan resmi:
 - [Satu Data Kota Pontianak](https://satudata.pontianak.go.id/)
 - [CKAN Open Data Pontianak](https://ckan.pontianak.go.id/)
 - [Satu Data Indonesia](https://data.go.id/)
+
+## Lisensi
+
+Proyek ini dirilis di bawah lisensi [MIT License](LICENSE).
 
 ---
 
