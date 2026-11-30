@@ -1,13 +1,27 @@
-# PONIVA — Pontianak Interactive Visualization
+<div align="center">
+  <img src="img/logo-poniva-sm.png" alt="Logo PONIVA" width="120" height="120">
+  <h1>PONIVA · Kota Pontianak</h1>
+  <p>
+    <strong>Pontianak Interactive Visualization.</strong><br>
+    Portal visualisasi data kependudukan dan batas wilayah 6 kecamatan serta 29 kelurahan<br>
+    Kota Pontianak dalam kerangka Statistik Sektoral Diskominfo Kota Pontianak.
+  </p>
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
-[![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+  <p>
+    <a href="https://satudata.pontianak.go.id/"><img src="https://img.shields.io/badge/SATU%20DATA-PONTIANAK.GO.ID-10b981?style=for-the-badge" alt="Satu Data Pontianak"></a>
+    <a href="https://diskominfo.pontianak.go.id/"><img src="https://img.shields.io/badge/DISKOMINFO-KOTA%20PONTIANAK-1e293b?style=for-the-badge" alt="Diskominfo Kota Pontianak"></a>
+    <a href="https://github.com/luciaans"><img src="https://img.shields.io/badge/GITHUB-%40LUCIAANS-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub @luciaans"></a>
+  </p>
 
-Portal web statis visualisasi data kependudukan dan batas wilayah Kota Pontianak (6 kecamatan, 29 kelurahan) dalam kerangka **Statistik Sektoral** Dinas Komunikasi dan Informatika Kota Pontianak.
+  <p>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5"></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3"></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript"></a>
+    <a href="https://leafletjs.com/"><img src="https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white" alt="Leaflet"></a>
+    <a href="https://www.chartjs.org/"><img src="https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white" alt="Chart.js"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3b82f6" alt="License MIT"></a>
+  </p>
+</div>
 
 ---
 
